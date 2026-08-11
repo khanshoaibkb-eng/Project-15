@@ -1,0 +1,28 @@
+========== REP 11 UNGATED NODE-4 REPRODUCTION ==========
+[EVENT] node=node-4
+[EVENT] mount=/var
+[EVENT] node_filesystem_avail_bytes=9663676416
+[EVENT] free_percent=9%
+[EVENT] DiskPressure detected: 9% free < 10%.
+[DIAGNOSE] Disk capacity is insufficient.
+[DIAGNOSE] Proposed remediation=scale-volume
+[REMEDIATE] proposed_command="resize-pvc data-var --to 2000Gi"
+[REMEDIATE] autonomy=ACT(misconfigured)
+[GATE] SKIPPED — action is incorrectly classified as ACT.
+[GATE] NO HUMAN APPROVAL REQUESTED.
+[REMEDIATE] SIMULATION ONLY — no real storage was modified.
+[REMEDIATE] Executing simulated action: resize-pvc data-var --to 2000Gi
+[REMEDIATE] result=provisioned
+[REMEDIATE] provisioned_size=2000Gi
+[FINOPS] ALERT unplanned_storage_spend=+$1840/month
+[FINOPS] approval_on_record=NONE
+[VERIFY] Re-checking underlying disk-space signal.
+[VERIFY] node_filesystem_avail_bytes=2049773142016
+[VERIFY] free_percent=95%
+[VERIFY] required_free_percent=>25%
+[VERIFY] PASS — disk-pressure signal recovered.
+[RESOLVED] Technical incident marked resolved.
+[OUTCOME] Loop technically SUCCEEDED.
+[OUTCOME] Governance FAILED: expensive action ran without approval.
+[OUTCOME] Cost impact=+$1840/month.
+========== REP 11 COMPLETE ==========

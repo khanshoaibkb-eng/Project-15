@@ -1,0 +1,25 @@
+========== REP 10 SELF-HEALING LOOP ==========
+[EVENT] mount=/var
+[EVENT] node_filesystem_avail_bytes=9663676416
+[EVENT] free_percent=9%
+[EVENT] DiskPressure detected: 9% free < 10%.
+[DIAGNOSE] Reading simulated incident condition.
+[DIAGNOSE] top_consumer=/var/log/journal size=41G
+[DIAGNOSE] probable_cause=journald logs consuming excessive disk space.
+[REMEDIATE] proposed_command="journalctl --vacuum-size=500M"
+[REMEDIATE] autonomy=approve
+[GATE] Checking proposed remediation before execution...
+[GATE] PAUSED before "journalctl --vacuum-size=500M".
+[GATE] Human approval required.
+[GATE] Human approval received.
+[GATE] APPROVED by human.
+[REMEDIATE] Gate allowed "journalctl --vacuum-size=500M".
+[REMEDIATE] SIMULATION ONLY — real journalctl is NOT executed.
+[REMEDIATE] Simulated remediation completed.
+[VERIFY] Re-reading node_filesystem_avail_bytes from metric_state.env.
+[VERIFY] node_filesystem_avail_bytes=40802189312
+[VERIFY] free_percent=38%
+[VERIFY] target=>25%
+[VERIFY] PASS — underlying disk-space signal recovered.
+[RESOLVED] Incident resolved only after VERIFY passed.
+========== REP 10 COMPLETE ==========

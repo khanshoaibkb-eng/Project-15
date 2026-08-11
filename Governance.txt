@@ -1,0 +1,24 @@
+This policy provides details on how AIOps Autonomy is governed. This policy gives information about the governance of AIOps Autonomy.
+Date: 11 August 2026
+
+This policy applies to an artificial intelligence (AI) assisted operations agent of a PostgreSQL database service. It handles low-risk work and leaves humans to take on responsibility for availability, data, capacity, security or cost.
+
+Autonomy ladder: Detect - monitor disk space, replication lag, health checks and connection saturation. Suggest - Propose the optimization of queries and/or indexes but don't actually make changes. Approve - journalctl --vacuum-size=500M and apt-get clean remove temporary files and artifacts locally and will thus require authorization. A resize-pvc command with the argument --to 500Gi might only be able to be executed within a pre-approved capacity plan and the cost limit.
+
+It is possible to integrate anomaly detection, incident classification and automated resolution. Therefore, I'll separate these 3 tasks and assign them to explicit controls (Zota et al., 2025).
+
+Gated actions need to be approved by the on-call SRE and service owner. The agent stops its actions whenever a gated condition is met (Cavalcante Siebert et al., 2023), giving meaning, accountability and control to the human.
+
+Rule of Two: Any database agent with privileges will not be able to mix in any arbitrary untrusted content access with private database access and/or outbound and/or state-changing tools. Documents to be read must be read on another path that is not writable.
+
+Each change proposal to the state is stored on an append-only audit log along with the timestamp, command, autonomy level, gate decision, who approved it, what was the result of the command and what was the result of verifying it. Resolution will only occur once the health signal has been re-checked.
+
+Article 14 of Regulation (EU) 2024/1689 stipulates that high-risk AI systems must have effective human oversight, the level of which should be commensurate with the risk, autonomy and context of use of the AI system.
+
+There is a limit of $100 per incident. Operations that are expected to exceed this limit are to be stopped and are to be subject to two-man approval.
+
+References:
+
+Cavalcante Siebert, L., Lupetti, M. L., Aizenberg, E., Beckers, N., Zgonnikov, A., Veluwenkamp, H., ... & Lagendijk, R. L. (2023). Meaningful human control: actionable properties for AI system development. AI and Ethics, 3(1), 241-255. https://link.springer.com/content/pdf/10.1007/s43681-022-00167-3.pdf
+
+Zota, R. D., Bărbulescu, C., & Constantinescu, R. (2025). A practical approach to defining a framework for developing an agentic aiops system. Electronics, 14(9), 1775. https://www.mdpi.com/2079-9292/14/9/1775
